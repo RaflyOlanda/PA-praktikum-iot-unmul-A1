@@ -16,7 +16,7 @@ Repositori ini dibuat untuk memenuhi tugas Projek Akhir Praktikum Internet of Th
 
 ## Judul Projek Akhir
 
-**Smart Waste Management Monitoring (SWMM) Berbasis ESP32, MQTT, Thinger.io, Telegram Bot, dan Kodular**
+**Smart Waste Management Monitoring (SWMM)**
 
 ---
 
@@ -24,7 +24,7 @@ Repositori ini dibuat untuk memenuhi tugas Projek Akhir Praktikum Internet of Th
 
 Projek ini merupakan sistem Internet of Things (IoT) berupa tempat sampah pintar (*Smart Waste Management Monitoring*) yang mampu melakukan monitoring kondisi tempat sampah secara *real-time* serta pengendalian penutup otomatis berbasis ESP32.
 
-Sistem memanfaatkan beberapa sensor seperti sensor ultrasonik, sensor suhu dan kelembapan DHT11, serta sensor gas MQ-2 untuk memantau kondisi lingkungan tempat sampah. Data sensor kemudian dikirimkan melalui protokol MQTT menuju platform Thinger.io dan aplikasi Kodular sehingga dapat dipantau dari jarak jauh.
+Sistem memanfaatkan beberapa sensor seperti sensor ultrasonik, sensor suhu dan kelembapan DHT11, serta sensor gas MQ-2 untuk memantau kondisi lingkungan tempat sampah. Data sensor kemudian dikirimkan melalui protokol MQTT dan aplikasi Kodular sehingga dapat dipantau dari jarak jauh.
 
 Selain monitoring, sistem juga mendukung kontrol otomatis maupun manual terhadap penutup tempat sampah menggunakan motor servo. Penutup akan terbuka otomatis ketika terdapat objek atau tangan terdeteksi oleh sensor ultrasonik eksternal.
 
@@ -40,9 +40,9 @@ Fitur utama pada sistem ini meliputi:
    - Penutup terbuka otomatis ketika ada objek terdeteksi.
    - Penutup tertutup otomatis setelah beberapa detik.
 
-3. **Integrasi MQTT dan Thinger.io**
+3. **Integrasi MQTT**
    - Data sensor dikirim secara *real-time* menggunakan MQTT.
-   - Dashboard monitoring menggunakan Thinger.io.
+   - Monitoring data melalui aplikasi Kodular.
 
 4. **Integrasi Telegram Bot**
    - Mengirim notifikasi otomatis ketika kondisi berbahaya terdeteksi.
@@ -63,9 +63,9 @@ Fitur utama pada sistem ini meliputi:
 
 | Nama | Deskripsi Tugas |
 | :-- | :-- |
-| Christian Farrel A. P. | Merancang skematik rangkaian, membangun perangkat IoT, serta pengujian perangkat |
-| Zulfikar Heriansyah | Dokumentasi projek, perekaman dan editing video demonstrasi, membantu pengujian sistem |
-| Muhammad Rafly Pratama O. | Pemrograman ESP32, integrasi MQTT, Thinger.io, Telegram Bot, serta pembuatan aplikasi Kodular |
+| Christian Farrel A. P. | Merancang skematik dan membangun perangkat IoT, pengujian fungsional  |
+| Zulfikar Heriansyah | pengujian fungsional, membantu membangun logic perangkat |
+| Muhammad Rafly Pratama O. | Menyiapkan platform IoT, memrogram perangkat IoT, pengujian fungsional |
 
 ---
 
@@ -86,7 +86,6 @@ Berikut adalah komponen perangkat keras (*hardware*) yang digunakan:
 
 * Arduino IDE
 * MQTT
-* Thinger.io
 * Kodular
 * Telegram Bot
 
@@ -113,45 +112,14 @@ Apabila:
 maka sistem akan mengirimkan peringatan otomatis melalui Telegram Bot.
 
 ### 5. Monitoring Dashboard
-Seluruh data sensor dikirim menuju dashboard Thinger.io dan aplikasi Kodular menggunakan MQTT sehingga dapat dipantau secara *real-time*.
+Seluruh data sensor dikirim menuju aplikasi Kodular menggunakan MQTT sehingga dapat dipantau secara *real-time*.
 
 ---
 
 ## Board Schematic
 
-![Board Schematic](link-gambar-board-schematic)
+![Board Schematic](https://github.com/RaflyOlanda/PA-praktikum-iot-unmul-A1/blob/main/SWMM_schematic.png)
 
-> *Board schematic dirancang menggunakan Wokwi / Fritzing.*
-
----
-
-## File Kodular
-
-File `.aia` Kodular disertakan pada repositori untuk kebutuhan pengujian dan pengembangan aplikasi monitoring.
+> *Board schematic dirancang menggunakan Wokwi.*
 
 ---
-
-## Video Demonstrasi
-
-Berikut adalah video demonstrasi sistem yang menampilkan proses monitoring, notifikasi Telegram, dan kontrol otomatis tempat sampah pintar.
-
-**Tonton Video Demo di YouTube:**  
-[**Klik di sini untuk menonton**](link-video-youtube)
-
----
-
-## Teknologi yang Digunakan
-
-- ESP32
-- MQTT Protocol
-- Thinger.io
-- Telegram Bot API
-- Kodular
-- Arduino IDE
-- IoT Monitoring System
-
----
-
-## Kesimpulan
-
-Projek Smart Waste Management Monitoring (SWMM) berhasil mengimplementasikan konsep Internet of Things (IoT) untuk monitoring dan kontrol tempat sampah pintar secara *real-time*. Sistem mampu melakukan monitoring lingkungan, mendeteksi kapasitas sampah, mengontrol penutup otomatis, serta mengirimkan notifikasi jarak jauh melalui Telegram Bot dan MQTT.
